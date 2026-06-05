@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المدوّنة — ديرمو ماما السعودية</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="site/catalog.js"></script>
+<style>
+  .feature { display:grid; grid-template-columns:1fr; gap:0; overflow:hidden; border-radius:var(--r-xl); }
+  @media (min-width:860px){ .feature { grid-template-columns:1.1fr 1fr; } }
+  .feature .ph-img { aspect-ratio:16/11; min-height:240px; }
+  .feature .ph-img .wm { width:34%; }
+  .feature-body { padding:30px 30px 32px; display:flex; flex-direction:column; gap:12px; justify-content:center; background:#fff; border:1px solid var(--border); border-right:none; }
+  .feature-body .a-tag { position:static; background:var(--rose-tint); color:var(--rose-ink); align-self:flex-start; }
+  .feature-body h2 { font-family:var(--serif-display); font-weight:700; font-size:clamp(1.6rem,3.5vw,2.2rem); margin:0; line-height:1.15; color:var(--ink); }
+  .feature-body p { font-size:15px; color:var(--ink-2); margin:0; line-height:1.7; }
+  .guides { display:grid; grid-template-columns:1fr; gap:16px; }
+  @media (min-width:760px){ .guides { grid-template-columns:1fr 1fr; } }
+  .guide { display:flex; gap:16px; align-items:center; background:#fff; border:1px solid var(--border); border-radius:var(--r-lg); padding:22px; box-shadow:var(--sh-sm); }
+  .guide .g-ic { width:52px; height:52px; border-radius:var(--r-md); background:var(--gold-soft); color:#7a5a1e; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .guide .g-ic svg { width:25px; height:25px; }
+  .guide h3 { font-family:var(--serif-display); font-weight:700; font-size:17px; margin:0 0 4px; color:var(--ink); }
+  .guide p { font-size:13px; color:var(--ink-2); margin:0; line-height:1.5; }
+</style>
+</head>
+<body data-screen-label="المدوّنة — Blog">
+<div id="site-header"></div>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="crumbs"><a href="Dermomamma%20Landing%20Page.html">الرئيسية</a><i data-lucide="chevron-left"></i><span>المدوّنة</span></div>
+    <span class="kicker" style="margin-top:18px;">محتوى يهمّكِ</span>
+    <h1 class="h1">معرفةٌ لطيفة ترافق رحلتكِ</h1>
+    <p class="lead">مقالاتٌ تثقيفية مبنيّة على العلم، بلغةٍ بسيطة — عن تغيّرات البشرة في الأمومة وكيف تعتنين بها. محتوى للتوعية فقط، ولا يُغني عن استشارة طبيبكِ.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:8px;">
+  <div class="wrap">
+    <div class="feature" id="feature"></div>
+    <div class="grid g-3" id="grid" style="margin-top:24px;"></div>
+  </div>
+</section>
+
+<!-- LEAD MAGNETS (real free guides offered by the brand) -->
+<section class="band sand">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">أدلّة مجّانية</span><h2 class="h2">أدلّة صغيرة تعينكِ</h2></div>
+    <div class="guides">
+      <div class="guide"><span class="g-ic"><i data-lucide="luggage"></i></span><div><h3>كيف تجهّزين حقيبة المستشفى</h3><p>قائمةٌ عملية لكل ما تحتاجينه قبل الولادة.</p></div></div>
+      <div class="guide"><span class="g-ic"><i data-lucide="baby"></i></span><div><h3>دليل الرضاعة الطبيعية</h3><p>نصائح لطيفة لبداية رضاعةٍ مريحة.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="band" style="padding-top:0;">
+  <div class="wrap"><div class="final">
+    <img class="mark" src="assets/mark-dermomamma.png" alt="">
+    <h2>حوّلي المعرفة إلى روتين</h2>
+    <p>بعد القراءة، دعينا نساعدكِ على اختيار عنايةٍ تناسب مرحلتكِ.</p>
+    <div class="cta-row">
+      <a class="btn gold lg" href="routine.html"><i data-lucide="compass"></i> اختاري روتينك</a>
+      <a class="btn ghost-light lg" href="products.html"><i data-lucide="shopping-bag"></i> تصفّحي المنتجات</a>
+    </div>
+  </div></div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site/site.js"></script>
+<script>
+  var f = DM.ARTICLES[0];
+  document.getElementById("feature").innerHTML =
+    '<div class="ph-img" style="background:linear-gradient(150deg,'+f.g[0]+','+f.g[1]+')"><img class="wm" src="assets/mark-dermomamma.png" alt=""></div>'
+    + '<div class="feature-body" id="'+f.id+'"><span class="a-tag">'+f.cat+'</span>'
+    + '<h2>'+f.ar+'</h2><p>'+f.excerpt+'</p>'
+    + '<span class="a-link" style="margin-top:6px;">اقرئي المقال <i data-lucide="arrow-left" style="transform:scaleX(-1);width:16px;height:16px;"></i></span></div>';
+
+  document.getElementById("grid").innerHTML = DM.ARTICLES.slice(1).map(function(a){
+    return DMSITE.articleCard(a).replace('class="card article"', 'class="card article" id="'+a.id+'"');
+  }).join("");
+
+  DMSITE.mount({active:"blog"});
+  DMSITE.icons();
+</script>
+</body>
+</html>

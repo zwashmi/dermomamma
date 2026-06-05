@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ديرمو ماما السعودية — عناية إيطالية لطيفة للأم</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--ivory); color: var(--ink); font-family: var(--serif-text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  section { position: relative; }
+  .kicker { font-family: var(--serif-text); font-weight: 700; font-size: 13px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--rose-deep); display: inline-block; margin-bottom: 14px; }
+  .h1 { font-family: var(--serif-display); font-weight: 700; font-size: clamp(2.3rem, 6.5vw, 4rem); line-height: 1.05;
+    letter-spacing: -.015em; color: var(--ink); margin: 0; text-wrap: balance; }
+  .h2 { font-family: var(--serif-display); font-weight: 700; font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.12;
+    color: var(--ink); margin: 0; text-wrap: balance; }
+  .h3 { font-family: var(--serif-display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin: 0; color: var(--ink); }
+  .lead { font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.7; color: var(--ink-2); margin: 0; }
+  p { line-height: 1.75; }
+
+  /* ===== NAV ===== */
+  .nav { position: sticky; top: 0; z-index: 100; background: rgba(251,247,242,.82); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); }
+  .nav-in { display: flex; align-items: center; gap: 18px; height: 70px; }
+  .nav .logo { height: 34px; }
+  .nav-links { display: none; gap: 30px; margin-right: auto; }
+  .nav-links a { font-size: 15px; font-weight: 500; color: var(--ink-2); transition: color .2s; }
+  .nav-links a:hover { color: var(--rose-deep); }
+  .nav-cta { margin-right: auto; }
+  @media (min-width: 900px){ .nav-links { display: flex; } .nav-cta { margin-right: 0; } }
+
+  /* ===== BUTTONS ===== */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-family: var(--serif-text);
+    font-weight: 700; border: none; cursor: pointer; border-radius: var(--r-pill); transition: all var(--dur) var(--ease);
+    font-size: 16px; padding: 15px 28px; min-height: 54px; white-space: nowrap; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.primary { background: var(--rose); color: #fff; box-shadow: var(--sh-rose); }
+  .btn.primary:hover { background: var(--rose-deep); transform: translateY(-1px); }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--clay); }
+  .btn.secondary:hover { background: var(--sand); }
+  .btn.dark { background: var(--ink); color: var(--ivory); }
+  .btn.dark:hover { background: var(--date-deep); }
+  .btn.wa { background: var(--whatsapp); color: #fff; }
+  .btn.wa:hover { filter: brightness(.95); }
+  .btn.sm { font-size: 14px; padding: 11px 20px; min-height: 44px; }
+  .btn.lg { font-size: 17px; padding: 18px 34px; min-height: 60px; }
+
+  /* ===== HERO ===== */
+  .hero { padding: 40px 0 56px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 0; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .tbadge { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid var(--border);
+    border-radius: var(--r-pill); padding: 9px 15px; font-size: 13.5px; font-weight: 700; color: var(--date);
+    box-shadow: var(--sh-xs); }
+  .tbadge svg { width: 16px; height: 16px; color: var(--rose-deep); }
+  .hero-visual { position: relative; }
+  .hero-img { width: 100%; aspect-ratio: 4/5; border-radius: var(--r-xl); box-shadow: var(--sh-lg); }
+  .hero-blob { position: absolute; inset: -8% -6% auto auto; width: 66%; max-width: 320px; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #F7DDE2, #EADFCF); filter: blur(8px); opacity: .7; z-index: -1; }
+  .hero-float { position: absolute; bottom: 22px; right: 22px; background: rgba(251,247,242,.92); backdrop-filter: blur(8px);
+    border-radius: var(--r-lg); padding: 14px 18px; box-shadow: var(--sh-md); display: flex; align-items: center; gap: 12px; max-width: 75%; }
+  .hero-float .ring { width: 44px; height: 44px; border-radius: 999px; background: var(--rose-tint); color: var(--rose-deep);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hero-float p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.4; }
+  .hero-float strong { color: var(--ink); display: block; font-family: var(--serif-display); font-size: 15px; }
+  @media (min-width: 900px){
+    .hero { padding: 64px 0 80px; }
+    .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 56px; }
+    .hero-visual { order: 2; }
+  }
+
+  /* ===== SECTION SHELL ===== */
+  .band { padding: 64px 0; }
+  .band.sand { background: var(--sand); }
+  .band.rose { background: var(--rose-tint); }
+  .sec-head { max-width: 620px; margin-bottom: 40px; }
+  .sec-head.center { margin-inline: auto; text-align: center; }
+
+  /* ===== FOUNDER ===== */
+  .founder-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+  .founder-portrait { position: relative; }
+  .founder-img { width: 100%; aspect-ratio: 1/1; border-radius: var(--r-xl); box-shadow: var(--sh-lg); }
+  .founder-tag { position: absolute; bottom: -18px; right: 22px; background: #fff; border-radius: var(--r-lg);
+    box-shadow: var(--sh-md); padding: 14px 20px; }
+  .founder-tag .nm { font-family: var(--serif-display); font-weight: 700; font-size: 18px; color: var(--ink); }
+  .founder-tag .role { font-size: 12.5px; color: var(--rose-deep); font-weight: 700; }
+  .founder-quote { font-family: var(--serif-display); font-weight: 500; font-size: clamp(1.3rem,2.6vw,1.7rem);
+    line-height: 1.5; color: var(--date); margin: 22px 0; position: relative; padding-right: 22px; }
+  .founder-quote::before { content: ""; position: absolute; right: 0; top: 6px; bottom: 6px; width: 4px;
+    background: var(--rose); border-radius: 4px; }
+  .creds { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .cred { display: inline-flex; align-items: center; gap: 8px; background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--r-pill); padding: 10px 16px; font-size: 14px; font-weight: 500; color: var(--ink); }
+  .cred svg { width: 18px; height: 18px; color: var(--sage-ink); }
+  @media (min-width: 900px){ .founder-grid { grid-template-columns: .9fr 1.1fr; gap: 56px; } }
+
+  /* ===== WHY CARDS ===== */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px){ .cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px){ .cards.four { grid-template-columns: repeat(4,1fr); } }
+  .why-card { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 26px 22px;
+    box-shadow: var(--sh-sm); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .why-card:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+  .why-card .ring { width: 54px; height: 54px; border-radius: var(--r-md); background: var(--rose-tint);
+    color: var(--rose-deep); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .why-card .ring svg { width: 26px; height: 26px; }
+  .why-card h3 { font-family: var(--serif-display); font-weight: 700; font-size: 19px; margin: 0 0 8px; color: var(--ink); }
+  .why-card p { font-size: 14.5px; color: var(--ink-2); margin: 0; line-height: 1.6; }
+
+  /* ===== CATEGORY CARDS ===== */
+  .cats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (min-width: 760px){ .cats { grid-template-columns: repeat(3,1fr); gap: 18px; } }
+  .cat-card { border-radius: var(--r-lg); overflow: hidden; background: #fff; border: 1px solid var(--border);
+    box-shadow: var(--sh-sm); cursor: pointer; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    display: flex; flex-direction: column; }
+  .cat-card:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+  .cat-img { aspect-ratio: 4/3; position: relative; display: flex; align-items: center; justify-content: center; }
+  .cat-img img.wm { width: 46%; opacity: .5; }
+  .cat-img .cat-ic { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 999px;
+    background: rgba(255,255,255,.85); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; color: var(--rose-deep); }
+  .cat-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .cat-body h3 { font-family: var(--serif-display); font-weight: 700; font-size: 18px; margin: 0; color: var(--ink); }
+  .cat-body p { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; line-height: 1.55; flex: 1; }
+  .cat-link { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: var(--rose-deep); }
+  .cat-link svg { width: 16px; height: 16px; }
+
+  /* ===== ROUTINES ===== */
+  .routines { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 820px){ .routines { grid-template-columns: repeat(3,1fr); } }
+  .routine { border-radius: var(--r-xl); padding: 30px 26px; color: var(--ink); position: relative; overflow: hidden;
+    border: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; min-height: 280px; }
+  .routine .step { font-family: var(--serif-display); font-weight: 700; font-size: 15px; opacity: .7; }
+  .routine h3 { font-family: var(--serif-display); font-weight: 700; font-size: 26px; margin: 0; }
+  .routine p { font-size: 14.5px; line-height: 1.65; margin: 0; color: var(--ink-2); flex: 1; }
+  .routine .r-ic { position: absolute; top: 24px; left: 24px; opacity: .35; }
+  .routine .r-ic svg { width: 46px; height: 46px; }
+  .routine .r-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14.5px; color: var(--ink); }
+
+  /* ===== TRUSTPILOT ===== */
+  .tp-head { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; margin-bottom: 36px; }
+  .tp-score { display: inline-flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 14px 22px; box-shadow: var(--sh-sm); }
+  .tp-stars { display: flex; gap: 3px; }
+  .tp-stars .tp-star { width: 30px; height: 30px; background: #00B67A; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+  .tp-stars .tp-star svg { width: 19px; height: 19px; color: #fff; fill: #fff; }
+  .tp-score .num { font-family: var(--serif-display); font-weight: 700; font-size: 22px; color: var(--ink); }
+  .tp-score .lbl { font-size: 12.5px; color: var(--ink-3); }
+  .reviews { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 760px){ .reviews { grid-template-columns: repeat(3,1fr); } }
+  .review { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px; box-shadow: var(--sh-xs); }
+  .review .rs { display: flex; gap: 2px; margin-bottom: 12px; }
+  .review .rs .tp-star { width: 22px; height: 22px; background: #00B67A; border-radius: 3px; display: flex; align-items: center; justify-content: center; }
+  .review .rs .tp-star svg { width: 14px; height: 14px; color: #fff; fill: #fff; }
+  .review p { font-size: 14.5px; color: var(--ink); margin: 0 0 14px; line-height: 1.65; }
+  .review .who { font-size: 13px; color: var(--ink-3); font-weight: 700; }
+
+  /* ===== BLOG ===== */
+  .articles { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 760px){ .articles { grid-template-columns: repeat(3,1fr); } }
+  .article { background: #fff; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden;
+    box-shadow: var(--sh-sm); cursor: pointer; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+  .article:hover { transform: translateY(-3px); box-shadow: var(--sh-md); }
+  .article .a-img { aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; position: relative; }
+  .article .a-img img.wm { width: 38%; opacity: .45; }
+  .article .a-tag { position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,.9); border-radius: 999px;
+    padding: 5px 12px; font-size: 11.5px; font-weight: 700; color: var(--date); }
+  .article .a-body { padding: 18px 20px 22px; }
+  .article h3 { font-family: var(--serif-display); font-weight: 700; font-size: 19px; margin: 0 0 8px; color: var(--ink); line-height: 1.25; }
+  .article p { font-size: 13.5px; color: var(--ink-2); margin: 0 0 14px; line-height: 1.6; }
+  .article .a-link { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; color: var(--rose-deep); }
+  .article .a-link svg { width: 16px; height: 16px; }
+
+  /* ===== FINAL CTA ===== */
+  .final { background: var(--date); color: var(--ivory); border-radius: var(--r-xl); padding: 56px 28px; text-align: center;
+    position: relative; overflow: hidden; }
+  .final .mark { position: absolute; opacity: .08; width: 280px; left: -40px; bottom: -60px; }
+  .final h2 { font-family: var(--serif-display); font-weight: 700; font-size: clamp(2rem,5vw,3rem); margin: 0 0 16px; color: var(--ivory); }
+  .final p { font-size: clamp(1rem,2.2vw,1.2rem); color: rgba(251,247,242,.82); max-width: 540px; margin: 0 auto 28px; line-height: 1.7; }
+  .final .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn.gold { background: var(--gold); color: #3a2c10; }
+  .btn.gold:hover { filter: brightness(1.05); }
+  .btn.ghost-light { background: transparent; color: var(--ivory); border: 1.5px solid rgba(251,247,242,.4); }
+  .btn.ghost-light:hover { background: rgba(251,247,242,.1); }
+
+  /* ===== FOOTER ===== */
+  .footer { background: var(--ink); color: var(--ivory); padding: 48px 0 28px; }
+  .footer-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-bottom: 32px; }
+  @media (min-width: 720px){ .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .footer .logo-f { height: 36px; filter: brightness(0) invert(1); opacity: .95; margin-bottom: 14px; }
+  .footer .about { font-size: 14px; color: rgba(251,247,242,.65); line-height: 1.7; max-width: 320px; }
+  .footer h5 { font-size: 13px; font-weight: 700; letter-spacing: .05em; margin: 0 0 14px; color: var(--ivory); }
+  .footer a.fl { display: block; font-size: 14px; color: rgba(251,247,242,.7); padding: 6px 0; transition: color .2s; }
+  .footer a.fl:hover { color: var(--rose); }
+  .footer .strip { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: rgba(251,247,242,.6);
+    border-top: 1px solid rgba(251,247,242,.14); padding-top: 18px; align-items: center; }
+  .footer .strip .item { display: inline-flex; align-items: center; gap: 6px; }
+  .footer .strip svg { width: 15px; height: 15px; }
+  .footer .strip .end { margin-right: auto; font-family: var(--sans); }
+
+  /* ===== STICKY MOBILE CTA ===== */
+  .sticky-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; display: flex; gap: 10px;
+    background: rgba(251,247,242,.95); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(74,51,36,.08); }
+  .sticky-cta .btn { flex: 1; }
+  .sticky-cta .wa-mini { flex: 0 0 auto; width: 56px; padding: 0; }
+  @media (min-width: 900px){ .sticky-cta { display: none; } body { padding-bottom: 0 !important; } }
+
+  body { padding-bottom: 86px; }
+
+  /* content always fully visible — no scroll animation (preview stalls
+     off-screen CSS animations at their first frame, which can hide content) */
+  .reveal, .reveal.in { opacity: 1; transform: none; }
+
+  .slot-soft { --bg: linear-gradient(155deg,#F7DDE2,#EADFCF); }
+</style>
+</head>
+<body data-screen-label="Landing">
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top"><img class="logo" src="assets/logo-dermomamma-rosa.png" alt="ديرمو ماما"></a>
+    <nav class="nav-links">
+      <a href="story.html">قصتنا</a>
+      <a href="products.html">المنتجات</a>
+      <a href="routine.html">الروتين</a>
+      <a href="ingredients.html">المكوّنات</a>
+      <a href="blog.html">المدوّنة</a>
+      <a href="reviews.html">التقييمات</a>
+    </nav>
+    <a class="btn primary sm nav-cta" href="ui_kits/storefront/index.html"><i data-lucide="shopping-bag"></i> تسوّقي الآن</a>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="kicker">عناية إيطالية · للأمهات</span>
+      <h1 class="h1">عناية إيطالية لطيفة… صُممت للأم ولبشرتها الحساسة</h1>
+      <p class="lead" style="margin-top:18px;">خطُّ عنايةٍ إيطالي وُلد من فهمٍ حقيقي لرحلتكِ — لأن بشرتكِ تتغيّر في الحمل والرضاعة وما بعد الولادة، وتستحقّ لطفاً تطمئنّين له.</p>
+      <div class="hero-cta">
+        <a class="btn primary lg" href="ui_kits/storefront/index.html"><i data-lucide="shopping-bag"></i> تسوّقي المنتجات</a>
+        <a class="btn secondary lg" href="story.html"><i data-lucide="book-open"></i> تعرّفي على القصة</a>
+      </div>
+      <div class="hero-badges">
+        <span class="tbadge"><i data-lucide="badge-check"></i> صُنع في إيطاليا</span>
+        <span class="tbadge"><i data-lucide="sparkles"></i> مناسب لروتين الأم</span>
+        <span class="tbadge"><i data-lucide="leaf"></i> للبشرة الحساسة</span>
+        <span class="tbadge"><i data-lucide="heart-handshake"></i> للحمل والرضاعة وما بعد الولادة</span>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <span class="hero-blob"></span>
+      <image-slot id="hero" class="hero-img slot-soft" shape="rounded" radius="36"
+        placeholder="صورة دافئة للأم — اسحبي صورة هنا"></image-slot>
+      <div class="hero-float">
+        <span class="ring"><i data-lucide="shield-check"></i></span>
+        <p><strong>عناية تطمئنين لها</strong>تركيبات لطيفة ومدروسة لكل مرحلة من الأمومة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER STORY -->
+<section class="band sand" id="story">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">من نحن</span>
+      <h2 class="h2">قصة بدأت من قلب أم</h2>
+    </div>
+    <div class="founder-grid">
+      <div class="founder-portrait reveal">
+        <image-slot id="founder" class="founder-img slot-soft" shape="rounded" radius="32"
+          placeholder="صورة المؤسِّسة — اسحبي صورة هنا"></image-slot>
+        <div class="founder-tag">
+          <div class="nm">فولفيا</div>
+          <div class="role">صيدلانية · أخصائية تجميل · أم لتوأم</div>
+        </div>
+      </div>
+      <div class="founder-text reveal">
+        <p class="founder-quote">«بدأت ديرمو ماما من سؤال بسيط: ماذا تستخدم المرأة عندما تتغير بشرتها في الحمل والرضاعة وتحتاج عناية تطمئن لها؟»</p>
+        <p class="lead" style="font-size:1.08rem;">عاشت فولفيا التجربة مرّتين: كأمٍّ لتوأم لمست تغيّرات بشرتها بنفسها، وكصيدلانية وأخصائية تجميل عرفت ما تحتاجه تلك البشرة تماماً. فجمعت الخبرتين في ديرمو ماما — تركيبات لطيفة وواضحة المكوّنات، بروحٍ إيطالية أصيلة، تواكبكِ في كل مرحلة.</p>
+        <div class="creds">
+          <span class="cred"><i data-lucide="flask-conical"></i> خلفية صيدلانية وتجميلية</span>
+          <span class="cred"><i data-lucide="map-pin"></i> تركيبات إيطالية المنشأ</span>
+          <span class="cred"><i data-lucide="heart"></i> مصمّمة من تجربة أمومة حقيقية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">لماذا ديرمو ماما</span>
+      <h2 class="h2">عناية تفهمكِ في كل مرحلة</h2>
+    </div>
+    <div class="cards four">
+      <div class="why-card reveal"><div class="ring"><i data-lucide="baby"></i></div><h3>عناية تفهم مراحل الأمومة</h3><p>اخترنا لكِ ما يواكب بشرتكِ في كل مرحلة — من الحمل إلى ما بعد الولادة.</p></div>
+      <div class="why-card reveal"><div class="ring"><i data-lucide="leaf"></i></div><h3>تركيبات لطيفة للبشرة الحساسة</h3><p>قوامٌ خفيف ومكوّناتٌ واضحة، يراعيان البشرة الحساسة والمتغيّرة.</p></div>
+      <div class="why-card reveal"><div class="ring"><i data-lucide="flask-conical"></i></div><h3>تجمع بين العلم والطبيعة</h3><p>خبرةٌ تجميلية إيطالية، ومكوّناتٌ منتقاة من الطبيعة بعناية.</p></div>
+      <div class="why-card reveal"><div class="ring"><i data-lucide="list-checks"></i></div><h3>روتين واضح وسهل الاستخدام</h3><p>خطواتٌ بسيطة وواضحة، تناسب يومكِ المزدحم كأم.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="band sand" id="products">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">خط المنتجات</span>
+      <h2 class="h2">اكتشفي العناية حسب احتياجكِ</h2>
+    </div>
+    <div class="cats" id="cat-grid"></div>
+    <div style="text-align:center;margin-top:34px;" class="reveal">
+      <a class="btn dark lg" href="products.html"><i data-lucide="layout-grid"></i> تصفّحي كل المنتجات</a>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTINES -->
+<section class="band" id="routines">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="kicker">روتين لكل مرحلة</span>
+      <h2 class="h2">عناية تواكب رحلتكِ</h2>
+    </div>
+    <div class="routines">
+      <div class="routine reveal" style="background:linear-gradient(160deg,#FBEDEF,#F7DDE2);">
+        <span class="r-ic" style="color:var(--rose-deep)"><i data-lucide="flower-2"></i></span>
+        <span class="step">المرحلة الأولى</span>
+        <h3>أثناء الحمل</h3>
+        <p>في هذه الأشهر تصبح بشرتكِ أكثر حساسيةً وحاجةً للترطيب. روتينٌ لطيف يركّز على ترطيبها ومرونتها، ليرافقكِ بإحساسٍ من الراحة.</p>
+        <a class="r-link" href="routine.html">استكشفي روتين الحمل <i data-lucide="arrow-left"></i></a>
+      </div>
+      <div class="routine reveal" style="background:linear-gradient(160deg,#E4E8D8,#EFF1E6);">
+        <span class="r-ic" style="color:var(--sage-ink)"><i data-lucide="heart-handshake"></i></span>
+        <span class="step">المرحلة الثانية</span>
+        <h3>خلال الرضاعة</h3>
+        <p>مرحلةٌ تبحثين فيها عن عنايةٍ مريحة ولطيفة. تركيباتٌ تهدّئ وترطّب البشرة الحساسة برفق.</p>
+        <a class="r-link" href="routine.html">استكشفي روتين الرضاعة <i data-lucide="arrow-left"></i></a>
+      </div>
+      <div class="routine reveal" style="background:linear-gradient(160deg,#F2E6CD,#F7EFDD);">
+        <span class="r-ic" style="color:#8A6A28"><i data-lucide="sun"></i></span>
+        <span class="step">المرحلة الثالثة</span>
+        <h3>بعد الولادة</h3>
+        <p>وقتكِ لتعودي للاهتمام بنفسكِ. روتينٌ لطيف يرافق هذه المرحلة، ويمنح بشرتكِ الاهتمام الذي تستحقّه.</p>
+        <a class="r-link" href="routine.html">استكشفي روتين ما بعد الولادة <i data-lucide="arrow-left"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTPILOT -->
+<section class="band rose" id="reviews">
+  <div class="wrap">
+    <div class="tp-head reveal">
+      <span class="kicker">آراء العملاء</span>
+      <h2 class="h2" style="margin-bottom:2px;">تجارب حقيقية تساعدكِ على الاختيار</h2>
+      <div class="tp-score">
+        <div class="tp-stars">
+          <span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span>
+          <span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span>
+          <span class="tp-star"><i data-lucide="star"></i></span>
+        </div>
+        <div><div class="num">Trustpilot</div><div class="lbl">حسب Trustpilot وقت المراجعة</div></div>
+      </div>
+      <p class="lead" style="max-width:560px;">آراء العملاء تساعدكِ على فهم تجربة الاستخدام قبل اختيار روتينكِ — اقرئيها بنفسكِ على Trustpilot.</p>
+    </div>
+    <div class="reviews">
+      <div class="review reveal">
+        <div class="rs"><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span></div>
+        <p>ملمس خفيف ومريح، وامتصاص سريع دون أثر دهني. شعرت بالراحة من أول استخدام.</p>
+        <div class="who">مراجعة عميلة · Trustpilot</div>
+      </div>
+      <div class="review reveal">
+        <div class="rs"><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span></div>
+        <p>عناية لطيفة وروائح هادئة جدًا. مناسبة لبشرتي الحساسة خلال هذه الفترة.</p>
+        <div class="who">مراجعة عميلة · Trustpilot</div>
+      </div>
+      <div class="review reveal">
+        <div class="rs"><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span><span class="tp-star"><i data-lucide="star"></i></span></div>
+        <p>تغليف راقٍ وتجربة مريحة. أحببت بساطة الروتين ووضوح الخطوات.</p>
+        <div class="who">مراجعة عميلة · Trustpilot</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:30px;" class="reveal">
+      <a class="btn secondary" href="https://it.trustpilot.com/review/dermomamma.it" target="_blank" rel="noopener"><i data-lucide="external-link"></i> قراءة التقييمات</a>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="band" id="blog">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">محتوى يهمّكِ</span>
+      <h2 class="h2">نصائح لطيفة للعناية بكِ</h2>
+      <p class="lead" style="margin-top:12px;">إلى جانب منتجاتنا، نشارككِ معرفةً لطيفة تعينكِ على فهم بشرتكِ والعناية بها في كل مرحلة.</p>
+    </div>
+    <div class="articles">
+      <article class="article reveal">
+        <div class="a-img" style="background:linear-gradient(150deg,#F7DDE2,#EADFCF);"><img class="wm" src="assets/mark-dermomamma.png" alt=""><span class="a-tag">العناية بالبشرة</span></div>
+        <div class="a-body"><h3>تغيّرات البشرة أثناء الحمل</h3><p>لماذا تتغيّر بشرتكِ في الحمل، وكيف تختارين عناية لطيفة تريحكِ.</p><span class="a-link">اقرئي المقال <i data-lucide="arrow-left"></i></span></div>
+      </article>
+      <article class="article reveal">
+        <div class="a-img" style="background:linear-gradient(150deg,#E4E8D8,#EADFCF);"><img class="wm" src="assets/mark-dermomamma.png" alt=""><span class="a-tag">روتين</span></div>
+        <div class="a-body"><h3>كيف تبنين روتينًا لطيفًا؟</h3><p>خطوات بسيطة لروتين عناية واضح يناسب يومكِ كأم.</p><span class="a-link">اقرئي المقال <i data-lucide="arrow-left"></i></span></div>
+      </article>
+      <article class="article reveal">
+        <div class="a-img" style="background:linear-gradient(150deg,#F2E6CD,#F7DDE2);"><img class="wm" src="assets/mark-dermomamma.png" alt=""><span class="a-tag">ما بعد الولادة</span></div>
+        <div class="a-body"><h3>العناية بعد الولادة</h3><p>كيف تعتنين ببشرتكِ بلطف في مرحلة الأمومة الجديدة.</p><span class="a-link">اقرئي المقال <i data-lucide="arrow-left"></i></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="band sand" style="padding-top:0;">
+  <div class="wrap">
+    <div class="final reveal">
+      <img class="mark" src="assets/mark-dermomamma.png" alt="">
+      <h2>ابدئي روتين عناية يناسبكِ كأم</h2>
+      <p>اختاري المنتجات حسب المرحلة أو حسب احتياج بشرتكِ، وانتقلي للمتجر لإكمال الطلب.</p>
+      <div class="cta-row">
+        <a class="btn gold lg" href="ui_kits/storefront/index.html"><i data-lucide="shopping-bag"></i> الانتقال إلى المتجر</a>
+        <a class="btn ghost-light lg" href="https://wa.me/966533022577?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AF%D9%8A%D8%B1%D9%85%D9%88%20%D9%85%D8%A7%D9%85%D8%A7" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> اسألي عبر واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img class="logo-f" src="assets/logo-dermomamma-rosa.png" alt="ديرمو ماما">
+        <p class="about">عناية إيطالية لطيفة للأمهات — مصمّمة للمرأة السعودية. من الحمل إلى ما بعد الولادة، عناية تطمئنين لها.</p>
+      </div>
+      <div>
+        <h5>التسوّق</h5>
+        <a class="fl" href="listing.html?cat=body">العناية بالجسم</a>
+        <a class="fl" href="listing.html?cat=face">العناية بالوجه</a>
+        <a class="fl" href="listing.html?cat=breast">العناية بالصدر</a>
+        <a class="fl" href="listing.html?cat=box">الباقات المنسّقة</a>
+      </div>
+      <div>
+        <h5>ديرمو ماما</h5>
+        <a class="fl" href="story.html">قصتنا</a>
+        <a class="fl" href="reviews.html">التقييمات</a>
+        <a class="fl" href="blog.html">محتوى ونصائح</a>
+        <a class="fl" href="https://wa.me/966533022577?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AF%D9%8A%D8%B1%D9%85%D9%88%20%D9%85%D8%A7%D9%85%D8%A7" target="_blank" rel="noopener">تواصلي معنا</a>
+      </div>
+    </div>
+    <div class="strip">
+      <span class="item"><i data-lucide="badge-check"></i> صُنع في إيطاليا</span>
+      <span class="item"><i data-lucide="truck"></i> توصيل سريع لكل المملكة</span>
+      <span class="item"><i data-lucide="banknote"></i> الدفع عند الاستلام</span>
+      <span class="end">© 2026 ديرمو ماما السعودية</span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE CTA -->
+<div class="sticky-cta">
+  <a class="btn primary" href="ui_kits/storefront/index.html"><i data-lucide="shopping-bag"></i> تسوّقي الآن</a>
+  <a class="btn wa wa-mini" href="https://wa.me/966533022577?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%AF%D9%8A%D8%B1%D9%85%D9%88%20%D9%85%D8%A7%D9%85%D8%A7" target="_blank" rel="noopener" aria-label="واتساب"><i data-lucide="message-circle"></i></a>
+</div>
+
+<script>
+  // category cards
+  var CATS = [
+    { t:"عناية الجسم", c:"body", d:"ترطيبٌ عميق ومرونةٌ للبشرة خلال تغيّرات الجسم.", ic:"sparkles", g:["#F7DDE2","#EADFCF"] },
+    { t:"عناية الوجه", c:"face", d:"لطفٌ يومي يراعي بشرتكِ الحساسة.", ic:"smile", g:["#FBEDEF","#E4E8D8"] },
+    { t:"عناية الثدي", c:"breast", d:"راحةٌ وحمايةٌ لطيفة طوال فترة الرضاعة.", ic:"heart", g:["#F7DDE2","#FBF7F2"] },
+    { t:"عناية الشعر", c:"hair", d:"عنايةٌ لطيفة تواكب شعركِ بعد الولادة.", ic:"wind", g:["#E4E8D8","#EADFCF"] },
+    { t:"الحماية من الشمس", c:"sun", d:"حمايةٌ يومية بقوامٍ خفيف لا يثقل بشرتكِ.", ic:"sun", g:["#F2E6CD","#F7DDE2"] },
+    { t:"البوكسات والروتينات", c:"box", d:"باقاتٌ جاهزة ومنسّقة لكل مرحلة من رحلتكِ.", ic:"gift", g:["#EADFCF","#DEC4B0"] },
+  ];
+  var grid = document.getElementById("cat-grid");
+  grid.innerHTML = CATS.map(function(c){
+    return '<a class="cat-card" href="listing.html?cat='+c.c+'">'
+      + '<div class="cat-img" style="background:linear-gradient(150deg,'+c.g[0]+','+c.g[1]+');">'
+      + '<img class="wm" src="assets/mark-dermomamma.png" alt="">'
+      + '<span class="cat-ic"><i data-lucide="'+c.ic+'"></i></span></div>'
+      + '<div class="cat-body"><h3>'+c.t+'</h3><p>'+c.d+'</p>'
+      + '<span class="cat-link">استكشفي المنتجات <i data-lucide="arrow-left"></i></span></div></a>';
+  }).join("");
+
+  if (window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>

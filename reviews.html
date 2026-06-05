@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التقييمات والثقة — ديرمو ماما السعودية</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="site/catalog.js"></script>
+<style>
+  .tp-score { display:inline-flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--border); border-radius:var(--r-lg); padding:16px 24px; box-shadow:var(--sh-sm); }
+  .tp-stars { display:flex; gap:3px; }
+  .tp-score .num { font-family:var(--serif-display); font-weight:700; font-size:22px; color:var(--ink); }
+  .tp-score .lbl { font-size:12.5px; color:var(--ink-3); }
+</style>
+</head>
+<body data-screen-label="التقييمات — Reviews & Trust">
+<div id="site-header"></div>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="crumbs"><a href="Dermomamma%20Landing%20Page.html">الرئيسية</a><i data-lucide="chevron-left"></i><span>التقييمات</span></div>
+    <span class="kicker" style="margin-top:18px;">آراء وثقة</span>
+    <h1 class="h1">تجارب حقيقية تساعدكِ على الاختيار</h1>
+    <p class="lead">آراء العملاء تساعدكِ على فهم تجربة الاستخدام قبل اختيار روتينكِ. نعرض هنا نماذج توضيحية لتجربة الاستخدام، وندعوكِ لقراءة التقييمات الفعلية على Trustpilot.</p>
+    <div style="margin-top:22px;">
+      <span class="tp-score"><span class="tp-stars" id="hstars"></span>
+        <span><span class="num">Trustpilot</span><br><span class="lbl">اقرئي التقييمات الفعلية على منصّة Trustpilot</span></span></span>
+    </div>
+    <div class="phero-cta">
+      <a class="btn primary lg" href="https://it.trustpilot.com/review/dermomamma.it" target="_blank" rel="noopener"><i data-lucide="external-link"></i> قراءة التقييمات على Trustpilot</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TRUST -->
+<section class="band sand">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">لماذا تثقين بنا</span><h2 class="h2">أسسٌ نبني عليها ثقتكِ</h2></div>
+    <div class="trust-blocks">
+      <div class="tblock"><span class="ring"><i data-lucide="badge-check"></i></span><h3>صُنع في إيطاليا</h3><p>خطُّ عناية إيطالي المنشأ، بخبرةٍ درموكوزمتيك.</p></div>
+      <div class="tblock"><span class="ring"><i data-lucide="flask-conical"></i></span><h3>خبرة المؤسِّسة</h3><p>د. فولفيا كورفاشي — صيدلانية وأخصائية في علوم المنتجات التجميلية.</p></div>
+      <div class="tblock"><span class="ring"><i data-lucide="list-checks"></i></span><h3>معلومات واضحة</h3><p>مكوّنات وطريقة استخدام واضحة لكل منتج، بلا مبالغات.</p></div>
+      <div class="tblock"><span class="ring"><i data-lucide="message-circle"></i></span><h3>دعم عبر واتساب</h3><p>نساعدكِ على اختيار المنتج المناسب لمرحلتكِ بسرعة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEW CARDS -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head center"><span class="kicker">نماذج توضيحية</span><h2 class="h2">ماذا تقول التجارب عادةً</h2>
+      <p class="lead">العبارات التالية نماذج توضيحية لما يُذكر غالباً عن تجربة الاستخدام — وليست اقتباساتٍ حرفية من Trustpilot.</p></div>
+    <div class="grid g-3" id="reviews"></div>
+  </div>
+</section>
+
+<!-- DELIVERY / RETURNS TRUST -->
+<section class="band sand">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">للمتجر السعودي</span><h2 class="h2">الشحن والدفع والإرجاع</h2></div>
+    <div class="trust-blocks">
+      <div class="tblock"><span class="ring"><i data-lucide="truck"></i></span><h3>توصيل للمملكة</h3><p>توصيل لكل مدن المملكة — التفاصيل الزمنية تُحدّد لاحقاً.</p></div>
+      <div class="tblock"><span class="ring"><i data-lucide="banknote"></i></span><h3>طرق دفع مرنة</h3><p>خيارات دفع متعدّدة تشمل الدفع عند الاستلام <span class="muted">(placeholder)</span>.</p></div>
+      <div class="tblock"><span class="ring"><i data-lucide="rotate-ccw"></i></span><h3>إرجاع واستبدال</h3><p>سياسة إرجاع واضحة تُنشر عند إطلاق المتجر <span class="muted">(placeholder)</span>.</p></div>
+      <div class="tblock"><span class="ring"><i data-lucide="gift"></i></span><h3>عيّنات مع طلبك</h3><p>عيّناتٌ مجّانية مع الطلبات وعروضٌ موسمية.</p></div>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-top:14px;">تفاصيل الشحن والدفع والإرجاع الخاصة بالمملكة قيد الإعداد — تُعرض بدقّة عند إطلاق المتجر.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="band" style="padding-top:0;">
+  <div class="wrap"><div class="final">
+    <img class="mark" src="assets/mark-dermomamma.png" alt="">
+    <h2>جاهزة تبدئين روتينكِ؟</h2>
+    <p>اختاري حسب مرحلتكِ أو احتياج بشرتكِ، ونحن هنا لمساعدتكِ في أي سؤال.</p>
+    <div class="cta-row">
+      <a class="btn gold lg" href="products.html"><i data-lucide="shopping-bag"></i> تصفّحي المنتجات</a>
+      <a class="btn ghost-light lg" id="wa" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> اسألي عبر واتساب</a>
+    </div>
+  </div></div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site/site.js"></script>
+<script>
+  document.getElementById("hstars").innerHTML = DMSITE.stars(5).replace('class="rs"','class="rs" style="margin:0"').replace(/tp-star/g,'tp-star lg');
+  document.getElementById("reviews").innerHTML = DM.REVIEWS.map(DMSITE.reviewCard).join("");
+  document.getElementById("wa").href = DM.WA;
+  DMSITE.mount({active:"reviews"});
+  DMSITE.icons();
+</script>
+</body>
+</html>

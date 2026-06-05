@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسئلة الشائعة والدعم — ديرمو ماما السعودية</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="site/catalog.js"></script>
+<style>
+  .faq-layout { display:grid; grid-template-columns:1fr; gap:32px; }
+  @media (min-width:920px){ .faq-layout { grid-template-columns:220px 1fr; gap:48px; align-items:start; } }
+  .faq-nav { position:sticky; top:88px; display:none; flex-direction:column; gap:4px; }
+  @media (min-width:920px){ .faq-nav { display:flex; } }
+  .faq-nav a { padding:10px 14px; border-radius:var(--r-sm); font-size:14.5px; color:var(--ink-2); font-weight:500; }
+  .faq-nav a:hover { background:var(--sand); color:var(--rose-deep); }
+  .faq-sec { margin-bottom:40px; scroll-margin-top:88px; }
+  .faq-sec h2 { font-family:var(--serif-display); font-weight:700; font-size:24px; margin:0 0 16px; color:var(--ink); display:flex; align-items:center; gap:10px; }
+  .faq-sec h2 svg { width:24px; height:24px; color:var(--rose-deep); }
+  .contact-card { background:var(--rose-tint); border:1px solid var(--rose-tint-2); border-radius:var(--r-xl); padding:30px 28px; }
+  .contact-row { display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; }
+  .contact-item { display:flex; align-items:center; gap:10px; font-size:14.5px; color:var(--ink); font-weight:500; }
+  .contact-item svg { width:20px; height:20px; color:var(--rose-deep); }
+</style>
+</head>
+<body data-screen-label="الأسئلة الشائعة — FAQ / Support">
+<div id="site-header"></div>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="crumbs"><a href="Dermomamma%20Landing%20Page.html">الرئيسية</a><i data-lucide="chevron-left"></i><span>الأسئلة الشائعة</span></div>
+    <span class="kicker" style="margin-top:18px;">الدعم</span>
+    <h1 class="h1">كيف نساعدكِ؟</h1>
+    <p class="lead">أجوبة سريعة عن الطلب والشحن والدفع والاختيار. لم تجدي إجابتكِ؟ نحن على واتساب نردّ عليكِ بسرعة.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:14px;">
+  <div class="wrap">
+    <div class="faq-layout">
+      <nav class="faq-nav" id="faqnav"></nav>
+      <div id="faqbody"></div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="contact-card" id="contact" style="margin-top:20px;scroll-margin-top:88px;">
+      <span class="kicker" style="margin-bottom:8px;">تواصلي معنا</span>
+      <h2 class="h3" style="margin-bottom:6px;">نحن هنا لمساعدتكِ</h2>
+      <p style="font-size:14.5px;color:var(--ink-2);margin:0;max-width:520px;">عندكِ سؤال عن منتج أو روتين؟ راسلينا على واتساب ونساعدكِ تختارين العناية المناسبة لمرحلتكِ.</p>
+      <div class="contact-row">
+        <span class="contact-item"><i data-lucide="mail"></i> info@dermomamma.it</span>
+        <span class="contact-item"><i data-lucide="at-sign"></i> dermomamma@</span>
+      </div>
+      <a class="btn wa lg" id="wa" target="_blank" rel="noopener" style="margin-top:18px;"><i data-lucide="message-circle"></i> راسلينا على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site/site.js"></script>
+<script>
+  var SECTIONS = [
+    { id:"shipping", ic:"truck", t:"الطلب والشحن", items:[
+      ["كيف أطلب؟","اختاري منتجاتكِ وأضيفيها إلى السلة، ثم أكملي الطلب في المتجر. يمكنكِ أيضاً سؤالنا على واتساب لمساعدتكِ في الاختيار."],
+      ["إلى أين تصل الطلبات؟","نوصّل لكل مدن المملكة. مدّة التوصيل ورسومه تُحدّد بدقّة عند إطلاق المتجر (placeholder)."],
+      ["هل توجد عيّنات مع الطلب؟","نوفّر عيّناتٍ مجّانية مع الطلبات وعروضاً موسمية بين الحين والآخر."]
+    ]},
+    { id:"payment", ic:"banknote", t:"الدفع", items:[
+      ["ما طرق الدفع المتاحة؟","سنوفّر خيارات دفع متعدّدة عند إطلاق المتجر، بما فيها الدفع عند الاستلام (placeholder)."],
+      ["هل الدفع آمن؟","ستتم المدفوعات عبر بوّابة دفع آمنة. التفاصيل تُنشر عند الإطلاق."]
+    ]},
+    { id:"returns", ic:"rotate-ccw", t:"الإرجاع والاستبدال", items:[
+      ["هل يمكنني إرجاع منتج؟","سياسة الإرجاع والاستبدال الخاصة بالمملكة قيد الإعداد، وستُنشر بوضوح عند إطلاق المتجر (placeholder)."],
+      ["ماذا لو وصل المنتج تالفاً؟","راسلينا فوراً على واتساب مع صورة المنتج وسنساعدكِ في الحلّ."]
+    ]},
+    { id:"choose", ic:"compass", t:"كيف أختار المنتج المناسب؟", items:[
+      ["كيف أعرف ما يناسب بشرتي؟","جرّبي أداة «اختاري روتينك» — تختارين مرحلتكِ ونقترح خطواتٍ ومنتجات مناسبة. أو راسلينا على واتساب."],
+      ["هل تناسب المنتجات البشرة الحساسة؟","تركيبات الخط لطيفة وموجّهة للبشرة الحساسة والمتغيّرة، وخالية من الكحول والألوان الصناعية وفق معلومات الشركة."]
+    ]},
+    { id:"pregnancy", ic:"shield-check", t:"الحمل والرضاعة", items:[
+      ["هل المنتجات مناسبة أثناء الحمل والرضاعة؟","وفق معلومات الشركة، تركيبات ديرمو ماما Vegan & Green ومناسبة أثناء الحمل والرضاعة. لأي حالة بشرة أو حمل خاص، استشارة طبيبكِ مرحّب بها دائماً."],
+      ["هل المحتوى التثقيفي يُغني عن الطبيب؟","لا — محتوانا للتوعية فقط ولا يُعدّ نصيحة طبية. استشيري طبيبكِ في أي قرارٍ صحّي."]
+    ]},
+    { id:"ingredients", ic:"leaf", t:"المكوّنات", items:[
+      ["أين أجد قائمة المكوّنات؟","شرحٌ مبسّط لأهم المكوّنات في صفحة «المكوّنات»، والقائمة الكاملة (INCI) مدوّنة على كل عبوة."],
+      ["ماذا تستبعد التركيبات؟","وفق معلومات الشركة: بدون بارابين، سيليكون، كحول، بارافين/بترولاتم، أو ألوان صناعية."]
+    ]},
+    { id:"whatsapp", ic:"message-circle", t:"التواصل عبر واتساب", items:[
+      ["كيف أتواصل معكم بسرعة؟","اضغطي زر واتساب في أي صفحة، وستنفتح المحادثة برسالةٍ جاهزة. نردّ عليكِ في أسرع وقت."],
+      ["هل أستطيع طلب استشارة اختيار؟","بالتأكيد — أخبرينا بمرحلتكِ ونوع بشرتكِ ونرشّح لكِ روتيناً مناسباً."]
+    ]}
+  ];
+
+  document.getElementById("faqnav").innerHTML =
+    SECTIONS.map(function(s){ return '<a href="#'+s.id+'">'+s.t+'</a>'; }).join("")
+    + '<a href="#contact">تواصلي معنا</a>';
+
+  document.getElementById("faqbody").innerHTML = SECTIONS.map(function(s){
+    var items = s.items.map(function(it){
+      return '<details class="acc"><summary>'+it[0]+'<i data-lucide="chevron-down" class="chev"></i></summary><div class="acc-body">'+it[1]+'</div></details>';
+    }).join("");
+    return '<div class="faq-sec" id="'+s.id+'"><h2><i data-lucide="'+s.ic+'"></i> '+s.t+'</h2>'+items+'</div>';
+  }).join("");
+
+  document.getElementById("wa").href = DM.WA;
+  DMSITE.mount({active:"faq"});
+  DMSITE.icons();
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفاصيل المنتج — ديرمو ماما السعودية</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="image-slot.js"></script>
+<script src="site/catalog.js"></script>
+<style>
+  .pdp-disc { font-size: 12.5px; color: var(--ink-3); margin-top: 6px; }
+  .pdp-section { padding: 50px 0; border-top: 1px solid var(--hairline); }
+  .pdp-buy-sticky { position: fixed; bottom: 86px; left: 0; right: 0; z-index: 80; background: #fff; border-top: 1px solid var(--border);
+    padding: 12px 16px; display: none; gap: 12px; align-items: center; box-shadow: 0 -6px 24px rgba(74,51,36,.1); }
+  .pdp-buy-sticky .price { font-size: 19px; white-space: nowrap; }
+  .pdp-buy-sticky .btn { flex: 1; }
+  @media (max-width: 919px){ .pdp-buy-sticky.on { display: flex; } }
+</style>
+</head>
+<body data-screen-label="تفاصيل المنتج — PDP">
+<div id="site-header"></div>
+
+<div class="wrap">
+  <div class="crumbs"><a href="Dermomamma%20Landing%20Page.html">الرئيسية</a><i data-lucide="chevron-left"></i><a href="products.html">المنتجات</a><i data-lucide="chevron-left"></i><a id="bc-cat" href="#">القسم</a><i data-lucide="chevron-left"></i><span id="bc-name">المنتج</span></div>
+</div>
+
+<section class="band" style="padding-top:0;">
+  <div class="wrap">
+    <div class="pdp">
+      <div class="pdp-gallery">
+        <image-slot id="pdp-main" class="pdp-main slot-soft" shape="rounded" radius="36" placeholder="صورة المنتج — اسحبي صورة هنا"></image-slot>
+        <div class="pdp-thumbs" id="thumbs"></div>
+      </div>
+      <div class="pdp-info">
+        <p class="pdp-o en" id="o"></p>
+        <h1 id="name"></h1>
+        <div class="pdp-price"><span class="price" id="price"></span></div>
+        <p class="pdp-sum" id="sum"></p>
+
+        <div class="pdp-meta" id="meta"></div>
+
+        <div class="pdp-buy">
+          <div class="qty"><button onclick="DMQ(-1)" aria-label="أقل">−</button><span id="q">1</span><button onclick="DMQ(1)" aria-label="أكثر">+</button></div>
+          <button class="btn primary block" id="addbtn"><i data-lucide="shopping-bag"></i> أضيفي إلى السلة</button>
+        </div>
+        <a class="btn wa block" id="wa" target="_blank" rel="noopener" style="margin-bottom:18px;"><i data-lucide="message-circle"></i> اسألي عن هذا المنتج</a>
+
+        <div class="info-block" id="who-block">
+          <h3><i data-lucide="users-round"></i> لمن هذا المنتج؟</h3>
+          <ul id="who"></ul>
+        </div>
+        <div class="info-block">
+          <h3><i data-lucide="hand-heart"></i> طريقة الاستخدام</h3>
+          <p id="how"></p>
+        </div>
+        <div class="info-block" id="routine-block">
+          <h3><i data-lucide="list-checks"></i> متى تستخدمينه في الروتين؟</h3>
+          <div class="routine-steps" id="rsteps"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section class="pdp-section" style="background:var(--sage-tint);border:none;">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:24px;"><span class="kicker">المكوّنات</span><h2 class="h2">مكوّنات فعّالة منتقاة</h2></div>
+    <div class="grid g-3" id="ings"></div>
+    <p class="pdp-disc" style="margin-top:16px;">القائمة الكاملة للمكوّنات (INCI) مدوّنة على العبوة. للبشرة الحسّاسة جداً ننصح بقراءتها قبل الاستخدام.</p>
+  </div>
+</section>
+
+<!-- ROUTINE NOTE -->
+<section class="pdp-section">
+  <div class="wrap-sm">
+    <div class="info-block" style="background:var(--rose-tint);border:1px solid var(--rose-tint-2);border-radius:var(--r-lg);padding:24px;">
+      <h3><i data-lucide="shield-check"></i> ملاحظة الحمل والرضاعة</h3>
+      <p id="note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pdp-section" style="background:var(--sand);border:none;">
+  <div class="wrap-sm">
+    <div class="sec-head" style="margin-bottom:24px;"><span class="kicker">أسئلة شائعة</span><h2 class="h2">عن هذا المنتج</h2></div>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="pdp-section">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:24px;"><span class="kicker">آراء العملاء</span><h2 class="h2">تجارب الاستخدام</h2></div>
+    <div class="grid g-3" id="reviews"></div>
+    <p class="pdp-disc" style="margin-top:14px;">نماذج توضيحية لتجربة الاستخدام — للاطّلاع على تقييمات حقيقية زوري <a href="reviews.html" style="color:var(--rose-deep);font-weight:700;">صفحة التقييمات</a>.</p>
+  </div>
+</section>
+
+<!-- CROSS SELL -->
+<section class="pdp-section" style="background:var(--sand);border:none;">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:24px;"><span class="kicker">أكملي روتينك</span><h2 class="h2">يُنصح به مع</h2></div>
+    <div class="xsell" id="xsell"></div>
+  </div>
+</section>
+
+<!-- pdp sticky buy (mobile) -->
+<div class="pdp-buy-sticky" id="pdpsticky">
+  <span class="price" id="sprice"></span>
+  <button class="btn primary" id="saddbtn"><i data-lucide="shopping-bag"></i> أضيفي للسلة</button>
+</div>
+
+<div id="site-footer"></div>
+<script src="site/site.js"></script>
+<script>
+  var id = DMSITE.qs("id") || "crema-viso";
+  var p = DM.P.filter(function(x){return x.id===id;})[0] || DM.P.filter(function(x){return x.id==="crema-viso";})[0];
+  var cat = DM.CATS.filter(function(c){return c.id===p.cat;})[0];
+
+  // curated detail per product, with sensible fallback
+  var DETAIL = {
+    "crema-viso": {
+      who: ["كل أنواع البشرة، بما فيها الحسّاسة","المرأة في الحمل والرضاعة وما بعد الولادة","من تبحث عن ترطيب يومي خفيف تحت المكياج"],
+      how: "بعد تنظيف الوجه، ضعي كمية صغيرة على بشرة نظيفة صباحاً ومساءً، ووزّعيها بحركات لطيفة حتى الامتصاص الكامل.",
+      ings: ["حمض الهيالورونيك","فيتامين E"],
+      steps: ["تنظيف","ترطيب"],
+      note: "وفق معلومات الشركة، التركيبة Vegan & Green وخالية من البارابين والسيليكون والكحول والألوان الصناعية، ومناسبة أثناء الحمل والرضاعة. لأي حالة بشرة خاصة، استشارة طبيبكِ مرحّب بها دائماً."
+    },
+    "contorno-occhi": {
+      who: ["محيط العين المتعب والمنتفخ","البشرة الحسّاسة","المرأة في الحمل وما بعد الولادة"],
+      how: "صباحاً ومساءً، ضعي كمية بحجم حبة الأرز حول محيط العين، وربّتي بلطف بأطراف الأصابع دون شدّ.",
+      ings: ["فيتامين E","حمض الهيالورونيك","الكولاجين","إيلاستين متحلّل","جينكو بيلوبا"],
+      steps: ["تنظيف","محيط العين","ترطيب"],
+      note: "وفق معلومات الشركة، التركيبة Vegan & Green ومناسبة أثناء الحمل وما بعد الولادة."
+    },
+    "crema-viso-spf": {
+      who: ["من تريد ترطيباً يومياً مع حماية من الشمس","البشرة المعرّضة للتصبّغ في الحمل","الاستخدام اليومي حتى داخل المنزل"],
+      how: "آخر خطوة في روتين الصباح: ضعي طبقة متساوية على الوجه قبل الخروج، وأعيدي التطبيق عند التعرّض المطوّل للشمس.",
+      ings: ["حمض الهيالورونيك","فيتامين E"],
+      steps: ["تنظيف","ترطيب","حماية SPF"],
+      note: "الحماية اليومية من الشمس تساعد على وقاية البشرة من التصبّغ (الكلف) الشائع في الحمل. وفق معلومات الشركة التركيبة مناسبة أثناء الحمل والرضاعة."
+    }
+  };
+  var d = DETAIL[id] || {
+    who: ["المرأة في رحلة الأمومة","البشرة الحسّاسة والمتغيّرة","الاستخدام اليومي اللطيف"],
+    how: "استخدميه ضمن روتينكِ اليومي حسب حاجة بشرتكِ، ووزّعيه بلطف حتى الامتصاص.",
+    ings: ["حمض الهيالورونيك","فيتامين E"],
+    steps: p.cat==="hair" ? ["غسل","عناية"] : (p.cat==="body" ? ["تنظيف","ترطيب"] : ["تنظيف","عناية"]),
+    note: "وفق معلومات الشركة، تركيبات ديرمو ماما Vegan & Green وخالية من البارابين والسيليكون والكحول، ومناسبة أثناء الحمل والرضاعة."
+  };
+
+  // fill
+  document.getElementById("o").textContent = p.o;
+  document.getElementById("name").textContent = p.ar;
+  document.getElementById("bc-name").textContent = p.ar;
+  document.getElementById("bc-cat").textContent = cat.ar;
+  document.getElementById("bc-cat").href = "listing.html?cat="+cat.id;
+  document.title = p.ar + " — ديرمو ماما السعودية";
+  function priceHTML(){ return p.price+' <span class="cur">﷼</span>'+(p.size?' <span class="size">· '+p.size+'</span>':''); }
+  document.getElementById("price").innerHTML = priceHTML();
+  document.getElementById("sprice").innerHTML = p.price+' <span class="cur">﷼</span>';
+  document.getElementById("sum").textContent = p.benefit;
+
+  document.getElementById("meta").innerHTML =
+    (p.size?'<span class="m"><i data-lucide="package"></i> الحجم: '+p.size+'</span>':'')
+    + '<span class="m"><i data-lucide="badge-check"></i> صُنع في إيطاليا</span>'
+    + '<span class="m"><i data-lucide="leaf"></i> Vegan &amp; Green</span>'
+    + '<span class="m"><i data-lucide="shield-check"></i> مناسب للحمل والرضاعة</span>';
+
+  document.getElementById("who").innerHTML = d.who.map(function(w){return '<li>'+w+'</li>';}).join("");
+  document.getElementById("how").textContent = d.how;
+  document.getElementById("rsteps").innerHTML = d.steps.map(function(s,i){
+    return '<span class="rstep"><span class="n">'+(i+1)+'</span> '+s+'</span>';
+  }).join("");
+  document.getElementById("note").textContent = d.note;
+
+  // ingredients
+  var ingObjs = d.ings.map(function(nm){ return DM.INGREDIENTS.filter(function(g){return g.ar===nm;})[0]; }).filter(Boolean);
+  document.getElementById("ings").innerHTML = ingObjs.map(DMSITE.ingredientCard).join("");
+
+  // thumbs (decorative)
+  var grads = [p.g, DM.G.sand, DM.G.sage, DM.G.cream];
+  document.getElementById("thumbs").innerHTML = grads.map(function(g,i){
+    return '<div class="pdp-thumb'+(i===0?' on':'')+'" style="background:linear-gradient(150deg,'+g[0]+','+g[1]+')"></div>';
+  }).join("");
+
+  // faqs
+  var FAQ = [
+    { q:"هل هو مناسب أثناء الحمل والرضاعة؟", a:d.note },
+    { q:"ما حجم العبوة؟", a: p.size ? ("حجم العبوة "+p.size+". تُعرض التفاصيل الكاملة على صفحة المنتج وعلى العبوة.") : "تفاصيل الحجم موضّحة على العبوة." },
+    { q:"كيف أعرف ترتيبه في روتيني؟", a:"راجعي قسم «متى تستخدمينه في الروتين؟» أعلاه، أو جرّبي أداة اختيار الروتين لترتيب خطواتكِ كاملة." },
+    { q:"متى تصل الطلبية؟", a:"نوصّل لكل مدن المملكة. تفاصيل الشحن والإرجاع في صفحة الأسئلة الشائعة." }
+  ];
+  document.getElementById("faqs").innerHTML = FAQ.map(function(f){
+    return '<details class="acc"><summary>'+f.q+'<i data-lucide="chevron-down" class="chev"></i></summary><div class="acc-body">'+f.a+'</div></details>';
+  }).join("");
+
+  // reviews + cross-sell
+  document.getElementById("reviews").innerHTML = DM.REVIEWS.slice(0,3).map(DMSITE.reviewCard).join("");
+  var xs = DM.P.filter(function(x){return x.id!==p.id && (x.cat===p.cat || x.hero);}).slice(0,4);
+  document.getElementById("xsell").innerHTML = xs.map(DMSITE.productCard).join("");
+
+  // qty + add
+  var qty = 1;
+  window.DMQ = function(d){ qty = Math.max(1, qty+d); document.getElementById("q").textContent = qty; };
+  function add(){ for(var i=0;i<qty;i++) DMSITE.addToCart(p.id); }
+  document.getElementById("addbtn").addEventListener("click", add);
+  document.getElementById("saddbtn").addEventListener("click", add);
+  document.getElementById("wa").href = DM.WA;
+
+  // mobile sticky buy reveal on scroll
+  window.addEventListener("scroll", function(){
+    document.getElementById("pdpsticky").classList.toggle("on", window.scrollY > 520);
+  });
+
+  DMSITE.mount({active:"products"});
+  DMSITE.icons();
+</script>
+</body>
+</html>

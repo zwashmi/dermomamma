@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المكوّنات — ديرمو ماما السعودية</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="site/catalog.js"></script>
+<style>
+  .freefrom { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width:640px){ .freefrom { grid-template-columns: 1fr 1fr; } }
+  @media (min-width:980px){ .freefrom { grid-template-columns: 1fr 1fr; } }
+  .ff-card { background:#fff; border:1px solid var(--border); border-radius:var(--r-lg); padding:26px; box-shadow:var(--sh-sm); }
+  .ff-card h3 { font-family:var(--serif-display); font-weight:700; font-size:20px; margin:0 0 14px; display:flex; align-items:center; gap:9px; }
+  .ff-card h3 svg { width:22px; height:22px; color:var(--sage-ink); }
+  .ff-list { display:flex; flex-wrap:wrap; gap:8px; }
+  .ff-list span { font-size:13px; font-weight:700; border-radius:var(--r-pill); padding:7px 14px; }
+  .ff-yes span { color:var(--sage-ink); background:var(--sage-tint); }
+  .ff-no span { color:var(--ink-2); background:var(--sand); text-decoration: line-through; text-decoration-color: var(--clay-deep); }
+</style>
+</head>
+<body data-screen-label="المكوّنات — Ingredients">
+<div id="site-header"></div>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="crumbs"><a href="Dermomamma%20Landing%20Page.html">الرئيسية</a><i data-lucide="chevron-left"></i><span>المكوّنات</span></div>
+    <span class="kicker" style="margin-top:18px;">علمٌ وطبيعة</span>
+    <h1 class="h1">المكوّنات التي اخترناها لكِ</h1>
+    <p class="lead">درسنا تركيبات ديرمو ماما لاختيار مكوّناتٍ عالية الجودة، لطيفة على البشرة الحساسة، ومناسبة لمرحلة الأمومة. هنا نشرحها لكِ بلغةٍ بسيطة — أين تظهر في الروتين وما الذي تضيفه لبشرتكِ.</p>
+    <div class="tbadges" style="margin-top:24px;">
+      <span class="tbadge"><i data-lucide="leaf"></i> Vegan &amp; Green</span>
+      <span class="tbadge"><i data-lucide="badge-check"></i> صُنع في إيطاليا</span>
+      <span class="tbadge"><i data-lucide="heart"></i> للبشرة الحساسة</span>
+    </div>
+  </div>
+</section>
+
+<!-- FREE FROM / FORMULA -->
+<section class="band sand">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">فلسفة التركيبة</span><h2 class="h2">ماذا نضع… وماذا نستبعد</h2></div>
+    <div class="freefrom">
+      <div class="ff-card ff-yes">
+        <h3><i data-lucide="check-circle"></i> نختار بعناية</h3>
+        <div class="ff-list">
+          <span>مكوّنات نشطة مدروسة</span><span>مرطّبات لطيفة</span><span>خلاصات نباتية</span><span>Vegan &amp; Green</span>
+        </div>
+      </div>
+      <div class="ff-card ff-no">
+        <h3><i data-lucide="x-circle"></i> نستبعد</h3>
+        <div class="ff-list">
+          <span>بارابين</span><span>سيليكون</span><span>كحول</span><span>بارافين وبترولاتم</span><span>ألوان صناعية</span>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin-top:14px;">وفق معلومات الشركة عن تركيبات الخط. القائمة الكاملة للمكوّنات (INCI) مدوّنة على كل عبوة.</p>
+  </div>
+</section>
+
+<!-- INGREDIENT CARDS -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">المكوّنات الأساسية</span><h2 class="h2">تعرّفي على كل مكوّن</h2></div>
+    <div class="grid g-3" id="ings"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="band sand" style="padding-top:0;">
+  <div class="wrap"><div class="final">
+    <img class="mark" src="assets/mark-dermomamma.png" alt="">
+    <h2>اختاري منتجاتٍ بمكوّناتٍ تطمئنّين لها</h2>
+    <p>تصفّحي الأقسام حسب احتياج بشرتكِ، أو دعينا نرشّح لكِ روتيناً متكاملاً.</p>
+    <div class="cta-row">
+      <a class="btn gold lg" href="products.html"><i data-lucide="shopping-bag"></i> تصفّحي المنتجات</a>
+      <a class="btn ghost-light lg" href="routine.html"><i data-lucide="compass"></i> اختاري روتينك</a>
+    </div>
+  </div></div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site/site.js"></script>
+<script>
+  document.getElementById("ings").innerHTML = DM.INGREDIENTS.map(DMSITE.ingredientCard).join("");
+  DMSITE.mount({active:"ingredients"});
+  DMSITE.icons();
+</script>
+</body>
+</html>

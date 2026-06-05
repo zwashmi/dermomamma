@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنتجات — ديرمو ماما السعودية</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="site/catalog.js"></script>
+<style>
+  .gate { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 760px){ .gate { grid-template-columns: 1fr 1fr; } }
+  .gate-card { display: grid; grid-template-columns: 1fr; overflow: hidden; }
+  @media (min-width: 480px){ .gate-card { grid-template-columns: 150px 1fr; } }
+  .gate-card .ph-img { aspect-ratio: 4/3; }
+  @media (min-width: 480px){ .gate-card .ph-img { aspect-ratio: auto; min-height: 100%; } }
+  .gate-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 9px; }
+  .gate-body h3 { font-family: var(--serif-display); font-weight: 700; font-size: 21px; margin: 0; color: var(--ink); }
+  .gate-body .en { font-size: 12px; color: var(--ink-3); }
+  .gate-body .need { font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin: 2px 0; }
+  .gate-ex { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gate-ex span { font-size: 11.5px; font-weight: 700; color: var(--date); background: var(--sand); border-radius: var(--r-pill); padding: 4px 11px; }
+  .gate-body .cat-link { margin-top: 6px; }
+  .needbar { display: flex; flex-wrap: wrap; gap: 9px; }
+  .needbar a { border: 1.5px solid var(--clay); background:#fff; border-radius: var(--r-pill); padding: 9px 17px; font-size: 14px; font-weight: 500; color: var(--ink-2); transition: all var(--dur) var(--ease); }
+  .needbar a:hover { background: var(--rose); border-color: var(--rose); color:#fff; }
+</style>
+</head>
+<body data-screen-label="المنتجات — Store entrance">
+<div id="site-header"></div>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="crumbs"><a href="Dermomamma%20Landing%20Page.html">الرئيسية</a><i data-lucide="chevron-left"></i><span>المنتجات</span></div>
+    <span class="kicker" style="margin-top:18px;">خط المنتجات</span>
+    <h1 class="h1">اكتشفي العناية حسب احتياجكِ</h1>
+    <p class="lead">ستّة أقسام تغطّي رحلة الأمومة — من الجسم والوجه إلى الشعر والحماية من الشمس. اختاري القسم الذي يناسب مرحلتكِ، أو دعينا نرشّح لكِ روتيناً متكاملاً.</p>
+    <div class="phero-cta">
+      <a class="btn primary lg" href="routine.html"><i data-lucide="compass"></i> ساعديني أختار روتيني</a>
+      <a class="btn secondary lg" href="listing.html?cat=box"><i data-lucide="gift"></i> البوكسات الجاهزة</a>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP BY NEED -->
+<section class="band sand" style="padding:36px 0;">
+  <div class="wrap">
+    <h2 class="h3" style="margin-bottom:16px;">تسوّقي حسب الاحتياج</h2>
+    <div class="needbar" id="needbar"></div>
+  </div>
+</section>
+
+<!-- CATEGORY GATEWAY -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">الأقسام</span><h2 class="h2">ستّة أقسام للعناية</h2></div>
+    <div class="gate" id="gate"></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="band rose" style="padding-top:0;background:transparent;">
+  <div class="wrap"><div class="final">
+    <img class="mark" src="assets/mark-dermomamma.png" alt="">
+    <h2>غير متأكدة من أين تبدئين؟</h2>
+    <p>أجيبي على بضعة أسئلة بسيطة، ونقترح عليكِ روتيناً يناسب مرحلتكِ وبشرتكِ.</p>
+    <div class="cta-row">
+      <a class="btn gold lg" href="routine.html"><i data-lucide="compass"></i> ابدئي اختيار روتينك</a>
+      <a class="btn ghost-light lg" id="wa" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> اسألي عبر واتساب</a>
+    </div>
+  </div></div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site/site.js"></script>
+<script>
+  // shop-by-need bar
+  document.getElementById("needbar").innerHTML = Object.keys(DM.NEED).map(function(k){
+    return '<a href="listing.html?need='+k+'">'+DM.NEED[k]+'</a>';
+  }).join("");
+
+  // gateway cards (with example product names per category)
+  document.getElementById("gate").innerHTML = DM.CATS.map(function(c){
+    var ex = DM.P.filter(function(p){return p.cat===c.id;}).slice(0,3)
+              .map(function(p){return '<span>'+p.ar+'</span>';}).join("");
+    return '<a class="card gate-card" href="listing.html?cat='+c.id+'">'
+      + '<div class="ph-img" style="background:linear-gradient(150deg,'+c.g[0]+','+c.g[1]+')">'
+      +   '<img class="wm" src="assets/mark-dermomamma.png" alt=""><span class="cat-ic" style="position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;color:var(--rose-deep)"><i data-lucide="'+c.ic+'"></i></span></div>'
+      + '<div class="gate-body"><h3>'+c.ar+'</h3><span class="en">'+c.en+'</span>'
+      +   '<p class="need">'+c.need+'</p>'
+      +   '<div class="gate-ex">'+ex+'</div>'
+      +   '<span class="cat-link">استكشفي المنتجات <i data-lucide="arrow-left"></i></span></div></a>';
+  }).join("");
+
+  document.getElementById("wa").href = DM.WA;
+  DMSITE.mount({active:"products"});
+  DMSITE.icons();
+</script>
+</body>
+</html>

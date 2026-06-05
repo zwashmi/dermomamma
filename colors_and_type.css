@@ -1,0 +1,206 @@
+/* =====================================================================
+   DERMOMAMMA SAUDI — Core foundations: color + type
+   Arabic-first, RTL-first. Import this file anywhere you build.
+   <link rel="stylesheet" href="colors_and_type.css">
+   ===================================================================== */
+
+/* ---------- FONTS ---------------------------------------------------- */
+/* Thmanyah Serif Display — for headlines/أرقام/عناوين (للعناوين) */
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("fonts/thmanyahserifdisplay-Light.woff2") format("woff2");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("fonts/thmanyahserifdisplay-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("fonts/thmanyahserifdisplay-Medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("fonts/thmanyahserifdisplay-Black.woff2") format("woff2");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+/* Thmanyah Serif Text — for body/نصوص (للنصوص) */
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("fonts/thmanyahseriftext-Light.woff2") format("woff2");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("fonts/thmanyahseriftext-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("fonts/thmanyahseriftext-Medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("fonts/thmanyahseriftext-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("fonts/thmanyahseriftext-Black.woff2") format("woff2");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+/* Thmanyah Sans — digital/الرقمي (UI accents, numerals, fine print) */
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("fonts/thmanyahsans-Light.woff2") format("woff2");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("fonts/thmanyahsans-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("fonts/thmanyahsans-Medium.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("fonts/thmanyahsans-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("fonts/thmanyahsans-Black.woff2") format("woff2");
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* ===== BRAND CORE ===== */
+  --rose:          #F28398;  /* logo pink — the brand signature */
+  --rose-deep:     #D9637D;  /* pressed / strong rose, text-safe on light */
+  --rose-ink:      #B14C64;  /* darkest rose, for text on rose tints */
+  --rose-tint:     #FBEDEF;  /* softest rose wash — surfaces */
+  --rose-tint-2:   #F7DDE2;  /* muted rose — badges, chips */
+
+  /* ===== WARM NEUTRALS (the canvas) ===== */
+  --ivory:         #FBF7F2;  /* warm ivory — primary page bg */
+  --sand:          #F4ECE1;  /* soft sand — alternating sections */
+  --beige:         #EADFCF;  /* creamy beige — cards, dividers */
+  --clay:          #DEC4B0;  /* light clay — borders, warm fills */
+  --clay-deep:     #C09A80;  /* deeper clay — captions on warm bg */
+
+  /* ===== EARTH + BOTANICAL ===== */
+  --sage:          #A9B395;  /* soft sage/olive — natural accent */
+  --sage-tint:     #E4E8D8;  /* sage wash — ingredient/natural tags */
+  --sage-ink:      #6E7A55;  /* sage text */
+  --date:          #6B4A35;  /* date brown — secondary headings, warmth */
+  --date-deep:     #4A3324;  /* deepest brown */
+
+  /* ===== ACCENT (use sparingly) ===== */
+  --gold:          #C39A57;  /* warm amber/gold — premium moments only */
+  --gold-soft:     #E7D3AC;  /* gold wash */
+
+  /* ===== INK / TEXT ===== */
+  --ink:           #2C2521;  /* deep warm charcoal — primary text */
+  --ink-2:         #5A4F49;  /* secondary text */
+  --ink-3:         #8A7E76;  /* tertiary / captions */
+  --hairline:      #ECE2D6;  /* hairline borders on warm bg */
+  --white:         #FFFFFF;
+
+  /* ===== SEMANTIC / STATE ===== */
+  --success:       #6E7A55;  /* sage-based confirm */
+  --success-tint:  #E4E8D8;
+  --sale:          #C0512F;  /* warm terracotta for sale/urgency */
+  --sale-tint:     #F7E2D9;
+  --whatsapp:      #25D366;  /* WhatsApp brand green (CTA only) */
+
+  /* ===== SURFACES (semantic) ===== */
+  --bg:            var(--ivory);
+  --bg-alt:        var(--sand);
+  --surface:       var(--white);
+  --surface-warm:  var(--rose-tint);
+  --on-bg:         var(--ink);
+  --on-bg-soft:    var(--ink-2);
+  --border:        var(--hairline);
+
+  /* ===== TYPE FAMILIES ===== */
+  --serif-display: "Thmanyah Display", "Times New Roman", serif;
+  --serif-text:    "Thmanyah Text", "Thmanyah Display", serif;
+  --sans:          "Thmanyah Sans", system-ui, "Segoe UI", sans-serif;
+  --font-fallback-ar: "Thmanyah Text", system-ui, "Segoe UI", sans-serif;
+
+  /* ===== TYPE SCALE (mobile-first, generous) ===== */
+  --t-display:  clamp(2.6rem, 8vw, 4.5rem);   /* hero headline */
+  --t-h1:       clamp(2.1rem, 6vw, 3.25rem);
+  --t-h2:       clamp(1.65rem, 4.5vw, 2.4rem);
+  --t-h3:       clamp(1.3rem, 3vw, 1.75rem);
+  --t-h4:       1.25rem;
+  --t-lead:     1.2rem;   /* intro paragraphs */
+  --t-body:     1.0625rem;
+  --t-small:    0.9375rem;
+  --t-caption:  0.8125rem;
+  --t-micro:    0.6875rem; /* uppercase labels */
+
+  /* ===== RADII ===== */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 36px;
+  --r-pill: 999px;
+
+  /* ===== SPACING ===== */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  /* ===== SHADOWS (soft, warm, never harsh) ===== */
+  --sh-xs: 0 1px 2px rgba(74, 51, 36, 0.05);
+  --sh-sm: 0 2px 8px rgba(74, 51, 36, 0.06);
+  --sh-md: 0 6px 20px rgba(74, 51, 36, 0.08);
+  --sh-lg: 0 14px 40px rgba(74, 51, 36, 0.10);
+  --sh-rose: 0 10px 28px rgba(217, 99, 125, 0.22); /* rose CTA glow */
+
+  /* ===== MOTION ===== */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 0.28s;
+}
+
+/* ---------- BASE / SEMANTIC ELEMENTS --------------------------------- */
+.dm-root, [data-dm] {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--serif-text);
+  color: var(--on-bg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.h-display { font-family: var(--serif-display); font-weight: 700; font-size: var(--t-display); line-height: 1.04; letter-spacing: -0.01em; color: var(--ink); }
+.h1 { font-family: var(--serif-display); font-weight: 700; font-size: var(--t-h1); line-height: 1.1; color: var(--ink); }
+.h2 { font-family: var(--serif-display); font-weight: 500; font-size: var(--t-h2); line-height: 1.15; color: var(--ink); }
+.h3 { font-family: var(--serif-display); font-weight: 500; font-size: var(--t-h3); line-height: 1.25; color: var(--ink); }
+.h4 { font-family: var(--serif-text); font-weight: 700; font-size: var(--t-h4); line-height: 1.3; color: var(--ink); }
+.lead { font-family: var(--serif-text); font-weight: 400; font-size: var(--t-lead); line-height: 1.7; color: var(--ink-2); }
+.p, p { font-family: var(--serif-text); font-weight: 400; font-size: var(--t-body); line-height: 1.75; color: var(--ink-2); }
+.small { font-size: var(--t-small); line-height: 1.6; color: var(--ink-2); }
+.caption { font-size: var(--t-caption); line-height: 1.5; color: var(--ink-3); }
+.label-micro {
+  font-family: var(--serif-text); font-weight: 700;
+  font-size: var(--t-micro); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--rose-deep);
+}
+.price { font-family: var(--serif-display); font-weight: 700; color: var(--ink); }
+.price-was { color: var(--ink-3); text-decoration: line-through; font-weight: 400; }

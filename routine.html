@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختاري روتينك — ديرمو ماما السعودية</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<link rel="stylesheet" href="site/site.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="site/catalog.js"></script>
+<style>
+  .stage-grid { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:560px){ .stage-grid { grid-template-columns:1fr 1fr; } }
+  @media (min-width:920px){ .stage-grid { grid-template-columns:repeat(3,1fr); } }
+  .stage { text-align:right; border-radius:var(--r-xl); padding:24px; border:1.5px solid var(--border); background:#fff; cursor:pointer;
+    transition:all var(--dur) var(--ease); display:flex; flex-direction:column; gap:8px; min-height:150px; position:relative; font-family:var(--serif-text); }
+  .stage:hover { transform:translateY(-3px); box-shadow:var(--sh-md); }
+  .stage.on { border-color:var(--rose); box-shadow:var(--sh-rose); background:var(--rose-tint); }
+  .stage .s-ic { width:46px; height:46px; border-radius:var(--r-md); background:var(--rose-tint); color:var(--rose-deep); display:flex; align-items:center; justify-content:center; }
+  .stage.on .s-ic { background:#fff; }
+  .stage .s-ic svg { width:24px; height:24px; }
+  .stage h3 { font-family:var(--serif-display); font-weight:700; font-size:19px; margin:0; color:var(--ink); }
+  .stage p { font-size:13px; color:var(--ink-2); margin:0; line-height:1.5; }
+  .result { background:var(--sand); border-radius:var(--r-xl); padding:30px 26px; margin-top:30px; }
+  .result-head { display:flex; align-items:flex-start; gap:14px; margin-bottom:22px; }
+  .result-head .r-ic { width:54px; height:54px; border-radius:var(--r-md); background:#fff; color:var(--rose-deep); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:var(--sh-sm); }
+  .result-head .r-ic svg { width:26px; height:26px; }
+  .result-head h2 { font-family:var(--serif-display); font-weight:700; font-size:clamp(1.5rem,3.5vw,2rem); margin:0 0 6px; color:var(--ink); }
+  .result-head p { font-size:14.5px; color:var(--ink-2); margin:0; line-height:1.6; max-width:560px; }
+  .steps-row { display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width:680px){ .steps-row { grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:1000px){ .steps-row { grid-template-columns:repeat(4,1fr); } }
+  .step-wrap { position:relative; }
+  .step-label { display:flex; align-items:center; gap:8px; font-family:var(--serif-display); font-weight:700; font-size:14px; color:var(--date); margin-bottom:8px; }
+  .step-label .n { width:24px; height:24px; border-radius:999px; background:var(--rose); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-size:12px; }
+</style>
+</head>
+<body data-screen-label="اختاري روتينك — Routine finder">
+<div id="site-header"></div>
+
+<section class="phero">
+  <div class="wrap">
+    <div class="crumbs"><a href="Dermomamma%20Landing%20Page.html">الرئيسية</a><i data-lucide="chevron-left"></i><span>الروتين</span></div>
+    <span class="kicker" style="margin-top:18px;">استشارة لطيفة</span>
+    <h1 class="h1">اختاري روتينكِ حسب مرحلتكِ</h1>
+    <p class="lead">ليست تشخيصاً طبياً — بل دليلٌ هادئ يساعدكِ على اختيار عنايةٍ تناسب احتياج بشرتكِ الآن. اختاري مرحلتكِ ونقترح عليكِ خطواتٍ بسيطة.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:10px;">
+  <div class="wrap">
+    <div class="stage-grid" id="stages"></div>
+    <div class="result" id="result"></div>
+    <div style="text-align:center;margin-top:28px;">
+      <a class="btn wa lg" id="wa" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> ما زلتِ محتارة؟ اسألينا على واتساب</a>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="site/site.js"></script>
+<script>
+  var STAGES = [
+    { k:"pregnancy", ic:"flower-2", t:"أثناء الحمل", d:"ترطيب ومرونة لبشرةٍ تتمدّد وتجفّ.",
+      intro:"بشرتكِ الآن أكثر حساسيةً وحاجةً للترطيب. روتينٌ لطيف يركّز على ليونة البشرة وراحتها خلال الأشهر التسعة.",
+      steps:[["تنظيف الوجه","mousse-viso"],["ترطيب الوجه","crema-viso"],["ترطيب الجسم","crema-corpo"],["زيت مغذٍّ","olio-corpo"]] },
+    { k:"nursing", ic:"heart-handshake", t:"خلال الرضاعة", d:"راحة وعناية لطيفة لكِ.",
+      intro:"مرحلةٌ تبحثين فيها عن عنايةٍ مريحة. تركيز على راحة الجلد الحسّاس وترطيب الجسم بلطف.",
+      steps:[["عناية الصدر","crema-ragadi"],["ترطيب الجسم","crema-corpo"],["مزيل عرق لطيف","deo-rollon"]] },
+    { k:"postpartum", ic:"sun", t:"بعد الولادة", d:"عودةٌ للاهتمام بنفسكِ.",
+      intro:"وقتكِ لتعودي للاهتمام بنفسكِ. روتينٌ متجدّد للوجه ومحيط العين مع بداية العناية بالشعر.",
+      steps:[["سيروم الوجه","siero-viso"],["محيط العين","contorno-occhi"],["عناية الشعر","shampoo-rinforzante"]] },
+    { k:"sensitive", ic:"leaf", t:"بشرة حساسة", d:"لطفٌ يومي بلا تهيّج.",
+      intro:"للبشرة المتفاعلة وسريعة التهيّج — تركيبات لطيفة بمكوّنات واضحة، بدون كحول أو ألوان صناعية.",
+      steps:[["تنظيف لطيف","mousse-viso"],["ترطيب الوجه","crema-viso"],["غسول الجسم","detergente-corpo"]] },
+    { k:"hair", ic:"wind", t:"عناية الشعر بعد الولادة", d:"دعمٌ لطيف لتساقط ما بعد الولادة.",
+      intro:"تساقط ما بعد الولادة طبيعي. روتين شعرٍ لطيف ومقوٍّ يرافق هذه المرحلة بهدوء.",
+      steps:[["شامبو مقوٍّ","shampoo-rinforzante"],["بلسم مُعيد للبنية","balsamo"],["مكمّل للشعر","integratore"]] },
+    { k:"sun", ic:"sun", t:"الحماية من التصبّغات والشمس", d:"وقايةٌ يومية من الكلف.",
+      intro:"البشرة في الحمل أكثر عرضة للتصبّغ. الحماية اليومية من الشمس — حتى داخل المنزل — تساعد على وقايتها.",
+      steps:[["كريم وجه SPF 50+","crema-viso-spf"],["بخّاخ جسم SPF 50+","spray-solare"],["بوكس الحماية","box-solari"]] }
+  ];
+  function prod(id){ return DM.P.filter(function(p){return p.id===id;})[0]; }
+
+  var sel = "pregnancy";
+  function paintStages(){
+    document.getElementById("stages").innerHTML = STAGES.map(function(s){
+      return '<button class="stage'+(s.k===sel?' on':'')+'" data-k="'+s.k+'">'
+        + '<span class="s-ic"><i data-lucide="'+s.ic+'"></i></span>'
+        + '<h3>'+s.t+'</h3><p>'+s.d+'</p></button>';
+    }).join("");
+    document.querySelectorAll(".stage").forEach(function(b){
+      b.addEventListener("click", function(){ sel = b.getAttribute("data-k"); paintStages(); paintResult(); });
+    });
+    DMSITE.icons();
+  }
+  function paintResult(){
+    var s = STAGES.filter(function(x){return x.k===sel;})[0];
+    var steps = s.steps.map(function(st,i){
+      var p = prod(st[1]); if(!p) return "";
+      return '<div class="step-wrap"><div class="step-label"><span class="n">'+(i+1)+'</span> '+st[0]+'</div>'+DMSITE.productCard(p)+'</div>';
+    }).join("");
+    document.getElementById("result").innerHTML =
+      '<div class="result-head"><span class="r-ic"><i data-lucide="'+s.ic+'"></i></span>'
+      + '<div><h2>روتين '+s.t+'</h2><p>'+s.intro+'</p></div></div>'
+      + '<div class="steps-row">'+steps+'</div>'
+      + '<div style="text-align:center;margin-top:24px;"><a class="btn primary lg" href="listing.html?need='+s.k+'"><i data-lucide="layout-grid"></i> شاهدي كل منتجات هذه المرحلة</a></div>';
+    DMSITE.icons();
+  }
+  document.getElementById("wa").href = DM.WA;
+  paintStages(); paintResult();
+  DMSITE.mount({active:"routine"});
+  DMSITE.icons();
+</script>
+</body>
+</html>
